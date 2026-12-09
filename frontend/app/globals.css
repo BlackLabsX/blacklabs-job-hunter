@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0b0a;
+  --surface: #141614;
+  --fg: #f2f4f0;
+  --muted: #8d948b;
+  --line: rgba(255, 255, 255, 0.12);
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-strong: rgba(255, 255, 255, 0.14);
+  --lime: #c6f432;
+  --lime-ink: #10140a;
+  --accent-text: #c6f432;
+  --hero-a: #a3aaa0;
+  --hero-b: #7b837a;
+  --hero-text: #f6f8f4;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef0ec;
+  --surface: #ffffff;
+  --fg: #0e100d;
+  --muted: #666d64;
+  --line: rgba(0, 0, 0, 0.1);
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-strong: rgba(255, 255, 255, 0.75);
+  --lime: #b7e61a;
+  --lime-ink: #10140a;
+  --accent-text: #4a7400;
+  --hero-a: #dfe5da;
+  --hero-b: #c5cdc0;
+  --hero-text: #0e100d;
+}
+
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: "Hanken Grotesk Variable", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  backdrop-filter: blur(22px) saturate(1.1);
+  -webkit-backdrop-filter: blur(22px) saturate(1.1);
+}
+.dock-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+}
+.pill {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+.pill-lime { background: var(--lime); color: var(--lime-ink); border-radius: 999px; }
+
+.hero {
+  position: relative;
+  color: var(--hero-text);
+  background:
+    radial-gradient(60% 55% at 52% 42%, rgba(142, 190, 70, 0.55), transparent 70%),
+    radial-gradient(35% 40% at 40% 60%, rgba(60, 110, 50, 0.5), transparent 70%),
+    linear-gradient(180deg, var(--hero-a) 0%, var(--hero-b) 62%, var(--bg) 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(25deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 46px);
+  mask-image: radial-gradient(55% 55% at 50% 45%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(55% 55% at 50% 45%, #000 20%, transparent 80%);
+  pointer-events: none;
+}
+.hatch {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 7px);
+}
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
