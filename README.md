@@ -16,7 +16,7 @@ With `ALLOW_DEV_LOGIN=true` the login page offers a local dev user. Turn it off 
 
 ## What works in M0
 
-- Google sign-in (OAuth, optional Workspace domain lock). Not tested against real credentials yet.
+- Google sign-in (OAuth, optional Workspace domain lock). Tested and successful.
 - Settings shows live status of PostgreSQL, Redis, the FreeLLMAPI gateway and Google sign-in. Job sources and Gmail show as unavailable until M2 and M4.
 - All ten navigation screens exist. Overview carries the Orion layout with real empty states. The other nine say which milestone builds them.
 - Light and dark themes.
